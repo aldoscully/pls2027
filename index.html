@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro League Soccer — Ligas Desbloqueadas (APK Completo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #121a2a;
+      --surface-light: #1a253b;
+      --border: #26334d;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --danger: #ef4444;
+      --gold: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      background: linear-gradient(90deg, #15803d, #22c55e, #15803d);
+      color: #052e16;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 48px 0;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding-top: 36px;
+      padding-bottom: 40px;
+      background: radial-gradient(circle at top center, rgba(34, 197, 94, 0.16), transparent 65%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .subheadline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .subheadline strong {
+      color: var(--text);
+    }
+
+    /* Espaço de mídia (imagem/vídeo) */
+    .media-box {
+      max-width: 440px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 0 auto 28px;
+    }
+
+    .media-box wistia-player:not(:defined) {
+      background: center / contain no-repeat url("https://fast.wistia.com/embed/medias/cv6ojfbvtm/swatch");
+      display: block;
+      filter: blur(5px);
+      padding-top: 100%;
+    }
+
+    /* Botão CTA */
+    .btn-cta {
+      display: inline-block;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #042f12;
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-decoration: none;
+      padding: 18px 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(34, 197, 94, 0.5);
+    }
+
+    .cta-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Títulos de seção */
+    .section-title {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 0.98rem;
+    }
+
+    /* Dor vs Solução */
+    .pain-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .pain-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .pain-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.98rem;
+      color: #e2e8f0;
+    }
+
+    .solution-highlight {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 0.98rem;
+      color: #dcfce7;
+      text-align: center;
+    }
+
+    /* Grid de Benefícios */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .benefit-icon {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .benefit-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Caixa de Oferta */
+    .offer-section {
+      padding-top: 24px;
+    }
+
+    .offer-card {
+      background: linear-gradient(180deg, #162238 0%, #101827 100%);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .offer-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .price-old {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-new {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .price-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .offer-checklist {
+      list-style: none;
+      text-align: left;
+      max-width: 460px;
+      margin: 0 auto 28px;
+      display: grid;
+      gap: 12px;
+      font-size: 0.96rem;
+    }
+
+    .offer-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* Depoimentos */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: '−';
+    }
+
+    details p {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* CTA Final e Rodapé */
+    .final-cta {
+      text-align: center;
+      background: radial-gradient(circle at bottom center, rgba(34, 197, 94, 0.14), transparent 70%);
+      padding-bottom: 64px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="top-bar">
+    ⚽ ACESSO IMEDIATO • 100% OFFLINE • SEM ENCURTADORES CHATOS
+  </div>
+
+  <!-- Dobra Principal -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Versão Atualizada • Android</span>
+      <h1>
+        Jogue Pro League Soccer com <span>TODAS as Ligas Desbloqueadas</span> — Sem Erro na Pasta Data!
+      </h1>
+      <p class="subheadline">
+        Tenha o <strong>Brasileirão, Champions League</strong> e times com escudos no melhor futebol offline para Android. 
+      </p>
+
+      <script src="https://fast.wistia.com/player.js" async></script>
+      <script src="https://fast.wistia.com/embed/cv6ojfbvtm.js" async type="module"></script>
+      <div class="media-box">
+        <wistia-player media-id="cv6ojfbvtm" aspect="1.0"></wistia-player>
+      </div>
+	  <p class="subheadline">
+Baixe direto, instale em 2 minutos e entre em campo por apenas <strong>R$5</strong>.</p>
+      <a href="#oferta" class="btn-cta">Quero Baixar Agora por R$5</a>
+      <p class="cta-note">⚡ Liberação automática na tela e no e-mail • Roda liso em celular fraco</p>
+    </div>
+  </section>
+
+  <!-- Problema vs Solução -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Chega de passar raiva tentando atualizar o jogo</h2>
+      <p class="section-subtitle">Você já tentou baixar patches por aí e deu de cara com isso?</p>
+
+      <div class="pain-box">
+        <ul class="pain-list">
+          <li>❌ <span>Links cheios de anúncios e vírus que nunca chegam no download;</span></li>
+          <li>❌ <span>Erro de <strong>"Acesso Negado"</strong> ou a pasta <strong>Android/Data sumida</strong> no Samsung e Android 13/14+;</span></li>
+          <li>❌ <span>Botões que somem na hora do jogo e você não sabe configurar;</span></li>
+          <li>❌ <span>Ligas bloqueadas e times genéricos sem escudo.</span></li>
+        </ul>
+
+        <div class="solution-highlight">
+          ✅ <strong>Aqui está a solução pronta:</strong> você recebe o pacote completo, limpo e testado, junto com o método direto que funciona até nos celulares com restrição de pasta.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">O que você ganha ao garantir o seu</h2>
+      <p class="section-subtitle">Diversão garantida no melhor estilo futebol 2D/3D</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">🏆</span>
+          <h3>Ligas Desbloqueadas</h3>
+          <p>Jogue o Brasileirão (Flamengo, Palmeiras, Grêmio, Fortaleza e mais), Champions League e Modo Carreira.</p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🛡️</span>
+          <h3>Escudos e Times Reais</h3>
+          <p>Chega de jogar com times genéricos. Entre em campo com os escudos oficiais e uniformes organizados.</p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">📱</span>
+          <h3>Leve e Roda Liso</h3>
+          <p>Jogo super otimizado que roda perfeitamente até em celulares antigos ou mais simples, sem travamentos.</p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🚫</span>
+          <h3>100% Offline</h3>
+          <p>Não precisa de internet. Jogue na viagem, no ônibus ou onde quiser sem gastar seus dados móveis.</p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🏟️</span>
+          <h3>Ao Som da Torcida</h3>
+          <p>Clima de estádio dentro do seu celular com partidas rápidas, fluidas e extremamente viciantes.</p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🎮</span>
+          <h3>Guia Anti-Erro Incluso</h3>
+          <p>Acompanha dica rápida para liberar pasta Data no Android 13/14+ e configurar controles ou Modo Manager.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oferta -->
+  <section id="oferta" class="offer-section">
+    <div class="container">
+      <div class="offer-card">
+        <span class="offer-tag">Oferta Especial</span>
+        <h2 class="section-title" style="margin-bottom: 18px;">Leve o Pacote Completo Hoje</h2>
+
+        <div class="price-old">De R$ 19,90 por apenas</div>
+        <div class="price-new">R$ 5</div>
+        <div class="price-sub">Pagamento único • Sem mensalidade</div>
+
+        <ul class="offer-checklist">
+          <li>✅ <span><strong>Link direto e seguro</strong> do Pro League Soccer + Ligas Desbloqueadas</span></li>
+          <li>✅ <span><strong>Sem encurtadores</strong> e sem anúncios irritantes</span></li>
+          <li>✅ <span><strong>Passo a passo à prova de erros</strong> para Android 13, 14+ e Samsung</span></li>
+          <li>✅ <span><strong>APK + OBB + DATA</strong></span></li>
+        </ul>
+
+        <!-- TROQUE O LINK ABAIXO PELO SEU LINK DO CHECKOUT -->
+        <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9367" class="btn-cta">
+          Garantir Meu Jogo por R$5
+        </a>
+        <p class="cta-note">🔒 Compra segura • Entrega imediata</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Quem já baixou, aprovou</h2>
+      <p class="section-subtitle">Veja o que os jogadores estão falando</p>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Show de bola! Rodou lisinho no meu celular, sem travar nada."</p>
+          <div class="testimonial-author">— Ramon S.</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Esse patch continua sendo o mais completo de todos! Apareceu os escudos de todos os times, brabo demais."</p>
+          <div class="testimonial-author">— Júlio B.</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Eu atualizei aqui e tá brabo d+! Melhor jogo de futebol offline que já baixei."</p>
+          <div class="testimonial-author">— Marley M.</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Deu certo aqui no meu celular, fiz tudo certinho e já tô jogando o Brasileirão. Valeu demais!"</p>
+          <div class="testimonial-author">— Paulo G.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Perguntas Frequentes (FAQ)</h2>
+      <p class="section-subtitle">Tire suas dúvidas antes de baixar</p>
+
+      <div class="faq-list">
+        <details>
+          <summary>Funciona no Android 13, 14 ou Samsung com pasta "Data" bloqueada?</summary>
+          <p>Sim! Sabemos que os aparelhos novos restringem o acesso à pasta Android/Data. Por isso, enviamos os arquivos junto com um passo a passo simples que resolve o erro de "acesso negado" em segundos.</p>
+        </details>
+
+        <details>
+          <summary>Precisa de internet para jogar?</summary>
+          <p>Não! Depois de baixar e instalar, o jogo é 100% offline. Você pode jogar onde quiser sem gastar dados móveis.</p>
+        </details>
+
+        <details>
+          <summary>Meu celular é fraco, vai rodar?</summary>
+          <p>Sim. O Pro League Soccer é super leve e otimizado para rodar liso na grande maioria dos celulares Android, inclusive aparelhos mais antigos.</p>
+        </details>
+
+        <details>
+          <summary>E se os botões de controle não aparecerem na partida?</summary>
+          <p>Isso acontece quando o jogo está no modo automático. Junto com seu download, enviamos a dica rápida de como mudar o "Control Mode" nas configurações para controlar manualmente ou deixar no modo Manager.</p>
+        </details>
+
+        <details>
+          <summary>Quais times e ligas vêm no jogo?</summary>
+          <p>Você terá acesso às ligas desbloqueadas, incluindo times do Brasileirão (como Flamengo, Palmeiras, Grêmio, etc.) e clubes europeus da Champions League.</p>
+        </details>
+
+        <details>
+          <summary>Como recebo o jogo após pagar os R$ 5,00?</summary>
+          <p>Assim que o Pix ou cartão for confirmado, você recebe automaticamente o link direto de download na tela de confirmação e no seu e-mail.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada Final -->
+  <section class="final-cta">
+    <div class="container">
+      <h2 class="section-title">Pronto para entrar em campo?</h2>
+      <p class="section-subtitle">Pare de perder tempo com links quebrados e comece a jogar em minutos.</p>
+      <!-- TROQUE O LINK ABAIXO PELO SEU LINK DO CHECKOUT -->
+      <a href="#oferta" class="btn-cta">
+        Baixar Pro League Soccer
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 • Todos os direitos reservados • Entrega digital imediata</p>
+  </footer>
+
+</body>
+</html>
