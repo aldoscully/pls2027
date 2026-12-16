@@ -302,37 +302,90 @@
     }
 
     /* Depoimentos */
-    .testimonials-grid {
+    .testimonials .container {
+      max-width: 872px;
+    }
+
+    .testimonials-carousel {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .testimonials-track {
+      position: relative;
+      display: flex;
       gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
     }
 
-    .testimonial-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .testimonials-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .testimonials-track img {
+      flex: 0 0 calc(50% - 8px);
+      min-width: 0;
+      height: auto;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
       border-radius: 14px;
-      padding: 20px;
     }
 
-    .stars {
-      color: var(--gold);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-      letter-spacing: 2px;
-    }
-
-    .testimonial-text {
-      font-size: 0.94rem;
-      color: #e2e8f0;
-      margin-bottom: 12px;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      font-size: 0.85rem;
-      font-weight: 700;
+    .testimonials-carousel button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--primary);
+      cursor: pointer;
+    }
+
+    .testimonials-carousel button:hover {
+      background: var(--surface-light);
+      border-color: var(--primary);
+    }
+
+    .testimonials-carousel :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 767px) {
+      .testimonials-carousel {
+        max-width: 552px;
+        margin-inline: auto;
+      }
+
+      .testimonials-track img {
+        flex-basis: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .testimonials-carousel {
+        margin-inline: -18px;
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        gap: 2px;
+      }
+
+      .testimonials-carousel button {
+        width: 40px;
+        border: none;
+        background: transparent;
+      }
+
+      .testimonials-carousel svg {
+        width: 26px;
+        height: 26px;
+      }
     }
 
     /* FAQ */
@@ -411,7 +464,7 @@
     <div class="container">
       <span class="badge">Versão Atualizada • Android</span>
       <h1>
-        Jogue Pro League Soccer com <span>TODAS as Ligas Desbloqueadas</span> — Sem Erro na Pasta Data!
+         <span>BAIXE O PLS 2027</span><br>Todas as Ligas Desbloqueadas
       </h1>
       <p class="subheadline">
         Tenha o <strong>Brasileirão, Champions League</strong> e times com escudos no melhor futebol offline para Android. 
@@ -423,8 +476,8 @@
         <wistia-player media-id="cv6ojfbvtm" aspect="1.0"></wistia-player>
       </div>
 	  <p class="subheadline">
-Baixe direto, instale em 2 minutos e entre em campo por apenas <strong>R$5</strong>.</p>
-      <a href="#oferta" class="btn-cta">Quero Baixar Agora por R$5</a>
+Baixe direto, instale em 2 minutos</p>
+      <a href="#oferta" class="btn-cta">Quero Baixar Agora</a>
       <p class="cta-note">⚡ Liberação automática na tela e no e-mail • Roda liso em celular fraco</p>
     </div>
   </section>
@@ -501,10 +554,10 @@ Baixe direto, instale em 2 minutos e entre em campo por apenas <strong>R$5</stro
     <div class="container">
       <div class="offer-card">
         <span class="offer-tag">Oferta Especial</span>
-        <h2 class="section-title" style="margin-bottom: 18px;">Leve o Pacote Completo Hoje</h2>
+        <h2 class="section-title" style="margin-bottom: 18px;">PACOTE COMPLETO</h2>
 
-        <div class="price-old">De R$ 19,90 por apenas</div>
-        <div class="price-new">R$ 5</div>
+        <div class="price-old">De R$ 29,90 por apenas</div>
+        <div class="price-new">R$4,87</div>
         <div class="price-sub">Pagamento único • Sem mensalidade</div>
 
         <ul class="offer-checklist">
@@ -516,7 +569,7 @@ Baixe direto, instale em 2 minutos e entre em campo por apenas <strong>R$5</stro
 
         <!-- TROQUE O LINK ABAIXO PELO SEU LINK DO CHECKOUT -->
         <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9367" class="btn-cta">
-          Garantir Meu Jogo por R$5
+          Quero Garantir Meu Jogo por R$4,87
         </a>
         <p class="cta-note">🔒 Compra segura • Entrega imediata</p>
       </div>
@@ -524,38 +577,113 @@ Baixe direto, instale em 2 minutos e entre em campo por apenas <strong>R$5</stro
   </section>
 
   <!-- Depoimentos -->
-  <section>
+  <section class="testimonials" aria-labelledby="titulo-depoimentos" aria-roledescription="carrossel">
     <div class="container">
-      <h2 class="section-title">Quem já baixou, aprovou</h2>
+      <h2 class="section-title" id="titulo-depoimentos">Quem já baixou, aprovou</h2>
       <p class="section-subtitle">Veja o que os jogadores estão falando</p>
 
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Show de bola! Rodou lisinho no meu celular, sem travar nada."</p>
-          <div class="testimonial-author">— Ramon S.</div>
+      <div class="testimonials-carousel">
+        <button type="button" id="depoimento-anterior" aria-controls="depoimentos" aria-label="Depoimento anterior">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <div class="testimonials-track" id="depoimentos" tabindex="0" role="group" aria-label="Conversas no WhatsApp">
+          <img src="whatsapp-chat.png" width="760" height="820" loading="lazy" alt="Cliente confirma que conseguiu baixar o jogo e agradece pelo suporte.">
+          <img src="whatsapp-chat%20(1).png" width="760" height="820" loading="lazy" alt="Cliente comenta que o mod saiu logo após a atualização.">
+          <img src="whatsapp-chat%20(2).png" width="760" height="820" loading="lazy" alt="Cliente relata que fez o download no dia anterior sem dificuldades.">
+          <img src="whatsapp-chat%20(3).png" width="760" height="820" loading="lazy" alt="Cliente agradece pelas dicas e diz que o jogo roda bem no celular.">
+          <img src="whatsapp-chat%20(4).png" width="760" height="820" loading="lazy" alt="Cliente confirma que conseguiu abrir o vídeo de instalação depois de atualizar a página.">
         </div>
-
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Esse patch continua sendo o mais completo de todos! Apareceu os escudos de todos os times, brabo demais."</p>
-          <div class="testimonial-author">— Júlio B.</div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Eu atualizei aqui e tá brabo d+! Melhor jogo de futebol offline que já baixei."</p>
-          <div class="testimonial-author">— Marley M.</div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Deu certo aqui no meu celular, fiz tudo certinho e já tô jogando o Brasileirão. Valeu demais!"</p>
-          <div class="testimonial-author">— Paulo G.</div>
-        </div>
+        <button type="button" id="depoimento-proximo" aria-controls="depoimentos" aria-label="Próximo depoimento">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
   </section>
+
+  <script>
+    (() => {
+      const faixa = document.getElementById('depoimentos');
+      const fotos = Array.from(faixa.children);
+      const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const intervalo = 5000;
+      let automatico, ajuste;
+      let visivel = false;
+      let segurando = false;
+
+      // Um print antes e dois depois permitem cruzar as pontas com duas fotos na tela.
+      function copia(foto) {
+        const imagem = foto.cloneNode(true);
+        imagem.setAttribute('aria-hidden', 'true');
+        imagem.alt = '';
+        return imagem;
+      }
+
+      faixa.prepend(copia(fotos.at(-1)));
+      faixa.append(copia(fotos[0]), copia(fotos[1]));
+      faixa.scrollLeft = fotos[0].offsetLeft;
+
+      function agendar() {
+        clearTimeout(automatico);
+        if (visivel && !document.hidden && !segurando && !movimentoReduzido.matches) {
+          automatico = setTimeout(() => deslizar(1), intervalo);
+        }
+      }
+
+      function indiceAtual() {
+        return Math.round(faixa.scrollLeft / fotos[0].offsetLeft);
+      }
+
+      function ajustarLoop() {
+        if (segurando) return;
+        const indice = indiceAtual();
+        if (indice < 1 || indice > fotos.length) {
+          const original = (indice - 1 + fotos.length) % fotos.length;
+          faixa.scrollLeft = fotos[original].offsetLeft;
+        }
+      }
+
+      function deslizar(direcao) {
+        ajustarLoop();
+        const destino = faixa.children[indiceAtual() + direcao];
+        faixa.scrollTo({
+          left: destino.offsetLeft,
+          behavior: movimentoReduzido.matches ? 'instant' : 'smooth'
+        });
+        agendar();
+      }
+
+      document.getElementById('depoimento-anterior').addEventListener('click', () => deslizar(-1));
+      document.getElementById('depoimento-proximo').addEventListener('click', () => deslizar(1));
+      faixa.addEventListener('keydown', evento => {
+        if (evento.key !== 'ArrowLeft' && evento.key !== 'ArrowRight') return;
+        evento.preventDefault();
+        deslizar(evento.key === 'ArrowRight' ? 1 : -1);
+      });
+
+      function aoRolar() {
+        clearTimeout(ajuste);
+        ajuste = setTimeout(ajustarLoop, 150);
+        agendar();
+      }
+
+      faixa.addEventListener('scroll', aoRolar, { passive: true });
+      faixa.addEventListener('pointerdown', evento => {
+        segurando = true;
+        faixa.setPointerCapture(evento.pointerId);
+        agendar();
+      });
+      faixa.addEventListener('lostpointercapture', () => {
+        segurando = false;
+        aoRolar();
+      });
+      document.addEventListener('visibilitychange', agendar);
+      movimentoReduzido.addEventListener('change', agendar);
+      new IntersectionObserver(([entrada]) => {
+        visivel = entrada.intersectionRatio >= 0.5;
+        agendar();
+      }, { threshold: 0.5 }).observe(faixa);
+    })();
+  </script>
 
   <!-- FAQ -->
   <section>
